@@ -2,5 +2,9 @@
  * @license AngularJS v"NG_VERSION_FULL"
  * (c) 2010-2020 Google LLC. http://angularjs.org
  * License: MIT
+ *
+ * Modified by SAS Institute Inc., 2026.
+ * Changes: Remediation for CVE-2026-11998.
+ * Modifications (c) 2026 SAS Institute Inc. License: MIT
  */
 (function(window) {

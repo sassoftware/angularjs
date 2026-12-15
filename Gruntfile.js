@@ -64,6 +64,11 @@ module.exports = function(grunt) {
 
   // compute version related info for this build
   var NG_VERSION = versionInfo.currentVersion;
+  NG_VERSION.full = '1.8.3.SAS';
+  NG_VERSION.major = 1;
+  NG_VERSION.minor = 8;
+  NG_VERSION.patch = 3;
+  NG_VERSION.codeName = 'ultimate-farewell';
   NG_VERSION.cdn = versionInfo.cdnVersion;
   var dist = 'angular-' + NG_VERSION.full;
 

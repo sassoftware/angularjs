@@ -400,6 +400,26 @@ describe('SCE', function() {
             '$sce', 'insecurl', 'Blocked loading resource from url not allowed by $sceDelegate policy.  URL: xhttp://example.com/foo');
         }
       ));
+
+      it('should match entire regex when it contains alternation', runTest(
+        {
+          trustedUrls: [/http:\/\/example\.com\/foo|http:\/\/example\.org\/.*/],
+          bannedUrls: []
+        }, function($sce) {
+          expect($sce.getTrustedResourceUrl('http://example.com/foo')).toEqual('http://example.com/foo');
+          expect($sce.getTrustedResourceUrl('http://example.org/bar')).toEqual('http://example.org/bar');
+          forEach([
+            'http://example.com/foo2',
+            'xhttp://example.org/bar',
+            'http://example.net/bar#http://example.org/',
+            'http://example.net/bar/http://example.org/baz',
+            'http://example.net/'
+          ], function(url) {
+            expect(function() { $sce.getTrustedResourceUrl(url); }).toThrowMinErr(
+              '$sce', 'insecurl', 'Blocked loading resource from url not allowed by $sceDelegate policy.  URL: ' + url);
+          });
+        }
+      ));
     });
 
     describe('string matchers', function() {
